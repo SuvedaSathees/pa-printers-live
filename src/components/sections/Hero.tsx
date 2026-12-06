@@ -42,8 +42,12 @@ export function Hero() {
           </h1>
 
           <p className={styles.lead}>
-            Quality printing, fast and friendly. From visiting cards to branded diaries, we deliver precise colour,
-            high-resolution output and consistent quality on every job.
+            Quality printing, fast and friendly.
+            <span className={styles.leadMore}>
+              {" "}
+              From visiting cards to branded diaries, we deliver precise colour, high-resolution output and consistent
+              quality on every job.
+            </span>
           </p>
 
           <div className={styles.actions}>

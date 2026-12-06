@@ -1,3 +1,4 @@
+import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Gelasio } from "next/font/google";
 import { business } from "@/data/site";
@@ -75,7 +76,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* Lets CSS hide scroll-reveal content only when JavaScript can reveal it again. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <ScrollToTop />
+        {children}
+      </body>
     </html>
   );
 }

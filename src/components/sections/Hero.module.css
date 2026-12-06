@@ -389,3 +389,18 @@
     margin-top: min(28px, 2.6svh);
   }
 }
+
+/* phones: two-line headline, one simple intro line */
+@media (max-width: 560px) {
+  .title {
+    font-size: clamp(1.6rem, 7.9vw, 2.15rem);
+    line-height: 1.15;
+  }
+  .leadMore {
+    display: none;
+  }
+  .lead {
+    font-size: 15.5px;
+    text-align: left;
+  }
+}
