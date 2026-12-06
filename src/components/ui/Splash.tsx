@@ -10,8 +10,8 @@ export function Splash() {
 
   useEffect(() => {
     const done = () => {
-      setTimeout(() => setPhase("hide"), 700);
-      setTimeout(() => setPhase("gone"), 1200);
+      setTimeout(() => setPhase("hide"), 1400);
+      setTimeout(() => setPhase("gone"), 1950);
     };
     if (document.readyState === "complete") done();
     else window.addEventListener("load", done, { once: true });
