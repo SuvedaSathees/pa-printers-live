@@ -1,0 +1,78 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  background: var(--white, #fff);
+  animation: screenIn 0.25s ease both;
+}
+
+.mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 128px;
+  height: 128px;
+  margin-bottom: 14px;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid rgba(7, 28, 67, 0.08);
+  border-top-color: var(--red, #d10d25);
+  border-right-color: var(--gold, #d4b15a);
+  animation: spin 0.9s linear infinite;
+}
+
+.logo {
+  width: 78px;
+  height: auto;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy, #071c43);
+}
+
+.tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red, #d10d25);
+}
+
+.bar {
+  display: flex;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.bar span {
+  width: 26px;
+  height: 4px;
+  border-radius: 4px;
+  animation: band 1.2s ease-in-out infinite;
+}
+
+.bar span:nth-child(1) { background: var(--navy, #071c43); }
+.bar span:nth-child(2) { background: var(--red, #d10d25); animation-delay: 0.15s; }
+.bar span:nth-child(3) { background: var(--teal, #1c9bb0); animation-delay: 0.3s; }
+.bar span:nth-child(4) { background: var(--gold, #d4b15a); animation-delay: 0.45s; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 50% { transform: scale(0.94); } }
+@keyframes band { 0%, 100% { opacity: 0.25; transform: scaleX(0.6); } 50% { opacity: 1; transform: scaleX(1); } }
+@keyframes screenIn { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ring, .logo, .bar span { animation: none; }
+}

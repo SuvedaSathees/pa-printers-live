@@ -1,3 +1,4 @@
+import { Splash } from "@/components/ui/Splash";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Gelasio } from "next/font/google";
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         <ScrollToTop />
+        <Splash />
         {children}
       </body>
     </html>

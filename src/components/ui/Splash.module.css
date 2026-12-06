@@ -1,0 +1,2 @@
+.wrap > * { transition: opacity 0.5s ease, visibility 0.5s; }
+.hide > * { opacity: 0; visibility: hidden; }
