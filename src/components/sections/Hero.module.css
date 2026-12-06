@@ -358,3 +358,34 @@
     margin-top: 18px;
   }
 }
+
+/* desktop: hero + the three highlights share exactly one screen */
+@media (min-width: 861px) {
+  .hero {
+    height: calc(100svh - var(--header-h, 80px) - 134px);
+    min-height: 520px;
+    max-height: 900px;
+    display: flex;
+    flex-direction: column;
+  }
+  .inner {
+    width: 100%;
+    flex: 1;
+  }
+  .copy {
+    padding-block: clamp(16px, 4svh, 72px);
+  }
+  .title {
+    font-size: min(clamp(2.55rem, 4.9vw, 4.35rem), 8.6svh);
+    margin-top: min(20px, 1.8svh);
+  }
+  .lead {
+    margin-top: min(26px, 2.4svh);
+  }
+  .actions {
+    margin-top: min(36px, 3.4svh);
+  }
+  .capabilities {
+    margin-top: min(28px, 2.6svh);
+  }
+}

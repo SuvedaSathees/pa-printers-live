@@ -485,3 +485,13 @@
     margin-top: 16px;
   }
 }
+
+/* desktop: diary scales with screen height so hero + highlights fit one screen */
+@media (min-width: 861px) {
+  .stage {
+    --pw: min(315px, 42cqw, calc((100svh - 400px) / 1.42));
+  }
+  .visual {
+    min-height: min(clamp(540px, 48vw, 680px), calc(100svh - 134px - 100px));
+  }
+}
