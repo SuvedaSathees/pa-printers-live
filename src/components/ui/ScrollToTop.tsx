@@ -15,11 +15,15 @@ export function ScrollToTop() {
 
   useIsoLayoutEffect(() => {
     if (window.location.hash) return;
-    const html = document.documentElement;
-    const prev = html.style.scrollBehavior;
-    html.style.scrollBehavior = "auto";
-    window.scrollTo(0, 0);
-    html.style.scrollBehavior = prev;
+    const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    toTop();
+    // once more after layout and images settle, so nothing nudges the page down
+    const raf = requestAnimationFrame(toTop);
+    const t = setTimeout(toTop, 120);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(t);
+    };
   }, [pathname]);
 
   return null;
